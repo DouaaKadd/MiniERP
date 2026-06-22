@@ -1,0 +1,24 @@
+@model MiniERP.Models.Producte
+@{
+    ViewData["Title"] = "Esborrar producte";
+}
+
+<h1>🗑️ Esborrar producte</h1>
+<div class="alert alert-warning">Segur que vols esborrar aquest producte?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nom)</dt>
+    <dd class="col-sm-9">@Model.Nom</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Preu)</dt>
+    <dd class="col-sm-9">@Model.Preu.ToString("C")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Stock)</dt>
+    <dd class="col-sm-9">@Model.Stock unitats</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sí, esborrar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel·lar</a>
+</form>
